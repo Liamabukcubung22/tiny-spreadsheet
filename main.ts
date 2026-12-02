@@ -43,11 +43,12 @@ return e(1);}
 const at=[];
 for(const ln of text.split('\n')){if(!ln)continue;const[cr,x]=ln.split('\t'),cl={f:cr,c:C(cr),r:+cr.slice(1)};NL=[];cl.ast=x[0]=='='?par(x.slice(1)):null;cl.nl=NL;cl.v=cl.ast?undefined:x[0]=="'"?x.slice(1):x=='TRUE'?true:x=='FALSE'?false:/^-?\d+(\.\d+)?$/.test(x)?+x:x;at[cl.r*32+cl.c]=cl;}
 const F=at.filter(c=>c.ast);
+// Cycle -> #CIRC!
 const cyc=f=>{const s=new Set([f]);let r=false;const go=v=>{for(const q of v.nl)for(let y=q[1];y<=q[3];y++)for(let c=q[0];c<=q[2];c++){const g=at[y*32+c];if(g===f)r=true;else if(g&&!s.has(g))s.add(g),go(g);}};go(f);return r;};
 for(const f of F)if(cyc(f))f.v=Er(6);
 const cv=(c,r)=>{const x=at[r*32+c];if(!x)return null;if(x.v!==undefined)return x.v;try{x.v=x.ast();x.v=x.v===null?0:x.v===undefined?Er(1):x.v;}catch(e){x.v=e;}return x.v;};
 const cs=q=>{const o=[];for(let r=q[1];r<=q[3];r++)for(let c=q[0];c<=q[2];c++)o.push(cv(c,r));return o;};
-const lk=(v,l,t)=>{let f=-1;for(let k=0;k<l.length;k++){const x=l[k];if(typeof x!==typeof v)continue;const o=ord(x,v);if(!t){if(!o)return k;}else if(t==1?o<=0:o>=0)f=k;else break;}return f;};
+const lk=(v,l,t)=>{let f=-1;for(let k=0;k<l.length;k++){const x=l[k];if(typeof x!==typeof v)continue;const cmp=ord(x,v);if(!t){if(!cmp)return k;}else if(t==1?cmp<=0:cmp>=0)f=k;else break;}return f;};
 const ag=(a,k)=>{const x=[];for(const n of a){const q=n.q;if(q){for(const v of cs(q)){if(isE(v))throw v;if(v===+v)x.push(v);}}else x.push(toN(n()));}let s=0;for(const v of x)s+=v;return k==1?x.length?Math.min(...x):0:k==2?x.length?Math.max(...x):0:k==3?x.length?fin(s/x.length):Er(0):fin(s);};
 function bn(op,a,b){if(op=='&')return toT(a)+toT(b);if(P[op]==1){if(isE(a))throw a;if(isE(b))throw b;const o=ord(a,b);return op=='='?o==0:op=='<>'?o!=0:op=='<'?o<0:op=='>'?o>0:op=='<='?o<=0:o>=0;}const x=toN(a),y=toN(b);return op=='+'?fin(x+y):op=='-'?fin(x-y):op=='*'?fin(x*y):op=='/'?y==0?Er(0):fin(x/y):x==0?y==0?Er(5):y<0?Er(0):0:fin(x**y);}
 function side(a,l){const t=toT(a[0]());const n=a[1]?W(a[1]):1;if(n<0)throw Er(1);return l?t.slice(0,n):t.slice(t.length-n);}
